@@ -120,7 +120,7 @@ def main():
     d.ellipse([cx - 265 * S, H * 0.58, cx + 265 * S, H * 0.92], outline=FUR_DARK, width=6 * S)
     # side shading arc on the body (right side darker)
     d.arc([cx - 265 * S, H * 0.58, cx + 265 * S, H * 0.92],
-          start=300, end=60, fill=FUR_DARK, width=14 * S)
+          start=300, end=60, fill=FUR_DARK, width=22 * S)
     # tabby stripes on the orange fur at the body sides (short, on fur only)
     for yy in (0.64, 0.71, 0.78):
         d.arc([cx - 262 * S, H * yy, cx - 175 * S, H * (yy + 0.07)],
@@ -132,7 +132,9 @@ def main():
     # black base drags grey into the edges — see the background glow note) ---
     # light wash on the left flank, darker wash on the right flank
     # (kept off the belly centre so the cream stays clean)
-    for inset, alpha in ((0, 40), (14, 32), (28, 24), (42, 16), (56, 8)):
+    # v5: alphas raised ~1.8x so the gradient reads as real fur shading,
+    # not a whisper — the juri's one unfinished point from v4.
+    for inset, alpha in ((0, 72), (14, 58), (28, 44), (42, 30), (56, 16)):
         d.ellipse([cx - 265 * S + inset * S, H * 0.60 + inset * S * 0.5,
                    cx - 90 * S - inset * S, H * 0.92 - inset * S * 0.5],
                   fill=FUR_LIGHT + (alpha,))
@@ -140,16 +142,17 @@ def main():
                    cx + 265 * S - inset * S, H * 0.92 - inset * S * 0.5],
                   fill=FUR_DARK + (alpha,))
     # soft shadow under the chin (the head, pasted later, covers its top half)
-    for inset, alpha in ((0, 55), (22, 32), (44, 16)):
+    # v5: deeper + slightly taller so the shadow reads below the chin.
+    for inset, alpha in ((0, 95), (22, 58), (44, 30)):
         d.ellipse([cx - 170 * S + inset * S, H * 0.585 + inset * S * 0.4,
-                   cx + 170 * S - inset * S, H * 0.665 - inset * S * 0.4],
+                   cx + 170 * S - inset * S, H * 0.68 - inset * S * 0.4],
                   fill=FUR_DARK + (alpha,))
     # soft shadow under the waving paw (paw is drawn later, on top)
     d.ellipse([cx + 165 * S, H * 0.665, cx + 305 * S, H * 0.715],
               fill=FUR_DARK + (38,))
-    # fine fur tufts on the body flanks
+    # fine fur tufts on the body flanks (v5: one extra mid row for texture)
     for sx in (-1, 1):
-        for yy in (0.68, 0.80):
+        for yy in (0.68, 0.74, 0.80):
             d.polygon([(cx + sx * 262 * S, H * yy - 10 * S),
                        (cx + sx * 280 * S, H * yy),
                        (cx + sx * 262 * S, H * yy + 10 * S)], fill=FUR)
@@ -234,9 +237,9 @@ def main():
             hd.line([(hcx + sx * 100 * S, y0),
                      (hcx + sx * 178 * S, y0 + tilt * S)],
                     fill=(120, 80, 55, 220), width=4 * S)
-    # soft shading under the chin
+    # soft shading under the chin (v5: thicker so the jaw reads rounded)
     hd.arc([hcx - hr_head, hcy - hr_head, hcx + hr_head, hcy + hr_head],
-           start=40, end=140, fill=FUR_DARK, width=12 * S)
+           start=40, end=140, fill=FUR_DARK, width=18 * S)
     head_layer = head_layer.rotate(-9, resample=Image.BICUBIC, center=(hcx, hcy))
     img.paste(Image.alpha_composite(img.convert("RGBA"), head_layer).convert("RGB"), (0, 0))
     d = ImageDraw.Draw(img, "RGBA")
